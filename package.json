@@ -1,0 +1,24 @@
+{
+	"name": "buyin_auth_bot",
+	"version": "1.0.0",
+	"scripts": {
+		"dev": "NODE_ENV=development bun --watch src/app.ts",
+		"start": "NODE_ENV=production bun src/app.ts",
+		"build": "bun build src/app.ts --target=node --outdir=dist",
+		"compile": "bun build src/app.ts --target=bun-$(node -p process.platform)-$(node -p process.arch) --compile --outfile=release/app-$(node -p process.platform)-$(node -p process.arch)",
+		"compile:docker": "bun build src/app.ts --target=bun-linux-x64 --compile --outfile=release/app"
+	},
+	"devDependencies": {
+		"@types/bun": "^1.2.14",
+		"bun-types": "^1.2.14"
+	},
+	"dependencies": {
+		"bun": "^1.2.14",
+		"puppeteer-core": "^24.9.0",
+		"puppeteer-extra": "^3.3.6",
+		"puppeteer-extra-plugin-stealth": "^2.11.2"
+	},
+	"resolutions": {
+		"clone-deep": "^4.0.1"
+	}
+}

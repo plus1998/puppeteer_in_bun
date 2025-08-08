@@ -1,0 +1,22 @@
+# 使用 Puppeteer 官方镜像作为基础镜像
+FROM ghcr.io/puppeteer/puppeteer:latest
+
+# 设置工作目录
+WORKDIR /workspace/app
+
+USER root
+
+# 安装bun
+RUN npm install -g bun
+
+# 复制 package.json 和 package-lock.json
+COPY package.json bun.lock tsconfig.json ./
+
+# 安装应用依赖
+RUN bun install
+
+# 复制应用代码
+COPY src ./src
+
+# 启动应用
+CMD ["bun", "start"]
